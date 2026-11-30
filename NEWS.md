@@ -43,7 +43,7 @@ Selected reporting and commentary, ordered by **publication year, newest first**
 
 ## 2014
 
-- **December 1 · The Guardian, photo essay:** [World Aids Day – in pictures](https://www.theguardian.com/society/gallery/2014/dec/01/world-aids-day-in-pictures). International observances shown by the publisher; its images are linked, not reused in the StoryMap.
+- **December 1 · The Guardian, photo essay:** [World Aids Day – in pictures](https://www.theguardian.com/society/gallery/2014/dec/01/world-aids-day-in-pictures). Thirteen credited photographs of 2014 observances and related events across nine countries; the publisher's images are linked, not reused in the StoryMap.
 
 ## 2013
 

@@ -52,6 +52,7 @@ assert all(value == "<0.1" or isinstance(value, (int, float)) and value >= 0 for
 assert all(f'id="tab-{tab}"' in html and f'id="{tab}-panel"' in html for tab in ("story", "news", "statistics"))
 assert all(url in html for url in (
     "https://www.theguardian.com/global-development/gallery/2013/nov/29/world-aids-day-25-years-campaigning-in-pictures",
+    "https://www.theguardian.com/society/gallery/2014/dec/01/world-aids-day-in-pictures",
     "https://www.advocate.com/hiv/2015/12/01/photos-long-history-world-aids-day",
     "https://circulatingnow.nlm.nih.gov/2019/11/29/visualizing-world-aids-day/",
     "https://commons.wikimedia.org/wiki/Category:World_AIDS_Day",
