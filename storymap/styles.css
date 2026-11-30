@@ -134,6 +134,8 @@ button { font: inherit; cursor: pointer; }
 .photo-empty[hidden] { display: none; }
 .photo-empty strong { margin: 8px 0; font: 23px/1.2 Georgia, serif; }
 .photo-empty p { max-width: 34em; margin: 0; color: var(--muted); font-size: 13px; }
+.photo-empty p + p { margin-top: 12px; }
+.photo-empty a { font-weight: 700; }
 .lead { margin: 16px 0; font-size: 15px; color: #34515a; }
 .milestone { margin: 20px 0; padding: 16px 18px; background: #f4f7f5; border-left: 4px solid var(--red); }
 .milestone .eyebrow { margin: 0; }
@@ -145,6 +147,13 @@ button { font: inherit; cursor: pointer; }
 .source-box .eyebrow { display: block; }
 .source-box a { font-size: 13px; font-weight: 700; }
 .source-box p, .upcoming, .method-note { color: var(--muted); font-size: 12px; }
+.archive-box { margin-top: 20px; padding: 17px; background: #f4f7f5; border-left: 4px solid #93b8b3; }
+.archive-box .eyebrow { margin: 0; }
+.archive-box h2 { margin: 5px 0 8px; font: 21px/1.2 Georgia, serif; }
+.archive-box p { margin: 7px 0; color: var(--muted); font-size: 12px; }
+.archive-links { display: grid; gap: 5px; margin-top: 9px; }
+.archive-links a { font-size: 12px; font-weight: 700; }
+.archive-box .archive-credit { margin-top: 12px; }
 .upcoming { padding: 10px 12px; background: #fff3ec; }
 .method-note { margin-top: 22px; }
 .controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 20px; border-top: 1px solid var(--line); background: white; }

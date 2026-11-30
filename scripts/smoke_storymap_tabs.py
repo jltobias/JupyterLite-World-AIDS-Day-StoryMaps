@@ -42,6 +42,9 @@ with sync_playwright() as playwright:
     page.locator("#photo-image[src]").wait_for()
     assert page.locator("#story-year").inner_text() == "1992"
     assert not page.locator("#story-photo").is_hidden()
+    page.goto(base + "#1991", wait_until="domcontentloaded")
+    page.locator("#photo-empty:not([hidden])").wait_for()
+    assert page.locator("#photo-archive-links .archive-links a").count() == 4
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844})
     mobile.on("pageerror", lambda error: errors.append(error.stack or str(error)) if len(errors) < 3 else None)

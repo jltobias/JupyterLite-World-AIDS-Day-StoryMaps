@@ -1,0 +1,14 @@
+# Browse World AIDS Day photo and visual archives
+
+No single collection found for this project documents a photograph of every annual World AIDS Day observance since 1988. The [StoryMap](https://jltobias.github.io/JupyterLite-World-AIDS-Day-StoryMaps/storymap/) displays 23 distinct, dated images from documented events or historical campaign materials. A year without a verified reusable image shows an archive notice instead of a repeated or incorrectly dated photograph.
+
+These collections support further browsing. **A collection link is not a reuse license**: check the date, subject, credit, and rights of each individual item before displaying or republishing it. A photograph of AIDS activism or outreach from a given year is not automatically a photograph of that year's December 1 observance.
+
+| Collection | What it offers | Use in this project |
+| --- | --- | --- |
+| [The Guardian, *World Aids Day: 25 years of campaigning – in pictures*](https://www.theguardian.com/global-development/gallery/2013/nov/29/world-aids-day-25-years-campaigning-in-pictures) | A 2013 editorial gallery of 14 images spanning early campaigns and World AIDS Day moments, with individual photo credits. | Linked for historical context. The gallery images are not copied into the StoryMap; a publisher page does not grant a Creative Commons license. |
+| [National Library of Medicine, *Visualizing World AIDS Day*](https://circulatingnow.nlm.nih.gov/2019/11/29/visualizing-world-aids-day/) | Curated historical prints, photographs, posters, outreach objects, and links to NLM Digital Collections. Some items relate to World AIDS Day; others provide wider AIDS history. | Linked as a research guide. Check each catalog record's date and rights before reuse. |
+| [Wikimedia Commons, *World AIDS Day* category](https://commons.wikimedia.org/wiki/Category:World_AIDS_Day) | Community-uploaded photographs and media, including year subcategories. | The StoryMap's [dated photo catalog](storymap/photos.json) uses selected files whose individual Commons pages document creator and license; [full credits](storymap/SOURCES.md). Category membership alone does not verify an image's year or event. |
+| [Community Facebook album](https://www.facebook.com/100063494411701/albums/470283618431448/) | A user-supplied link to a community photo album. | Browsing link only. It redirected to Facebook sign-in when checked November 30, 2026, so this project has not independently verified its contents, dates, or reuse rights. |
+
+The [2014 Guardian World AIDS Day gallery](https://www.theguardian.com/society/gallery/2014/dec/01/world-aids-day-in-pictures) is another publisher-hosted collection. Relevant article links are indexed in [NEWS.md](NEWS.md). For the StoryMap itself, each displayed image has a caption with its actual context and a link to its individual source and reuse terms.

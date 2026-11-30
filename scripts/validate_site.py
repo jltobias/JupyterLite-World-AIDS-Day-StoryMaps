@@ -50,8 +50,14 @@ assert all(-90 <= row["lat"] <= 90 and -180 <= row["lon"] <= 180 for row in stat
 assert all(str(year) in {str(y) for y in statistics["mapYears"]} for row in statistics["countries"] for year in row["adultPrevalence"])
 assert all(value == "<0.1" or isinstance(value, (int, float)) and value >= 0 for row in statistics["countries"] for value in row["adultPrevalence"].values())
 assert all(f'id="tab-{tab}"' in html and f'id="{tab}-panel"' in html for tab in ("story", "news", "statistics"))
+assert all(url in html for url in (
+    "https://www.theguardian.com/global-development/gallery/2013/nov/29/world-aids-day-25-years-campaigning-in-pictures",
+    "https://circulatingnow.nlm.nih.gov/2019/11/29/visualizing-world-aids-day/",
+    "https://commons.wikimedia.org/wiki/Category:World_AIDS_Day",
+    "https://www.facebook.com/100063494411701/albums/470283618431448/",
+))
 missing_ids = sorted(set(re.findall(r'\$\("([^"]+)"\)', js + explore_js)) - set(re.findall(r'id="([^"]+)"', html)))
 assert not missing_ids, f"StoryMap JavaScript references missing HTML IDs: {missing_ids}"
-for path in ("index.html", "storymap/index.html", "storymap/STATISTICS_SOURCES.md", "book/_config.yml", "book/_toc.yml", "README.md", "REFERENCES.md", "NEWS.md"):
+for path in ("index.html", "storymap/index.html", "storymap/STATISTICS_SOURCES.md", "book/_config.yml", "book/_toc.yml", "README.md", "REFERENCES.md", "NEWS.md", "PHOTO_ARCHIVES.md"):
     assert (root / path).is_file(), path
 print(f"Validated 39 themes, {len(photos)} images, {len(news_items)} news links, 36 global years, {len(statistics['countries'])} mapped countries, and StoryMap tabs")
