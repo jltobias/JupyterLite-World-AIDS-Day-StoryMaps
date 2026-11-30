@@ -56,6 +56,7 @@ Selected reporting and commentary, ordered by **publication year, newest first**
 ## 2011
 
 - **December 1 · The Guardian, data journalism:** [World Aids day: 20 years of HIV data mapped](https://www.theguardian.com/world/datablog/interactive/2011/dec/01/world-aids-day-hiv-data-2011-map). Historical global-data visualization; read the figures in their 2011 reporting context.
+- **November 30 · The Atlantic, interview and poster gallery:** [30 Years of AIDS: 6,200 Iconic Posters, 100 Countries, 1 Collector](https://www.theatlantic.com/health/archive/2011/11/30-years-of-aids-6-200-iconic-posters-100-countries-1-collector/248737/). Edward C. Atwater discusses a global poster collection; the title's counts reflect 2011, and the posters are wider AIDS education history rather than a complete World AIDS Day series.
 
 ## 2005
 

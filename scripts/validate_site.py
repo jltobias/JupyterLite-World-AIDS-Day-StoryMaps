@@ -55,6 +55,8 @@ assert all(url in html for url in (
     "https://www.theguardian.com/society/gallery/2014/dec/01/world-aids-day-in-pictures",
     "https://www.advocate.com/hiv/2015/12/01/photos-long-history-world-aids-day",
     "https://www.nytimes.com/2018/12/01/health/aids-day-photography-1980s.html",
+    "https://www.theatlantic.com/health/archive/2011/11/30-years-of-aids-6-200-iconic-posters-100-countries-1-collector/248737/",
+    "https://libguides.lib.rochester.edu/hiv-aids/archival",
     "https://www.amfar.org/snapshots-of-an-epidemic-an-hiv-aids-timeline/",
     "https://circulatingnow.nlm.nih.gov/2019/11/29/visualizing-world-aids-day/",
     "https://commons.wikimedia.org/wiki/Category:World_AIDS_Day",
