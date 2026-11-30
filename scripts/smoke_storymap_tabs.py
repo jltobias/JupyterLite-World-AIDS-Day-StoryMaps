@@ -45,7 +45,8 @@ with sync_playwright() as playwright:
     assert not page.locator("#story-photo").is_hidden()
     page.goto(base + "#1991", wait_until="domcontentloaded")
     page.locator("#photo-empty:not([hidden])").wait_for()
-    assert page.locator("#photo-archive-links .archive-links a").count() == 6
+    assert page.locator("#photo-archive-links .archive-links a").count() == 7
+    assert page.locator("#photo-archive-links a[href*='amfar.org']").count() == 1
     assert page.locator("#photo-archive-links a[href*='2014/dec/01/world-aids-day-in-pictures']").count() == 1
     assert page.locator("#photo-archive-links a[href*='advocate.com']").count() == 1
 
