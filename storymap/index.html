@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script defer src="story.js"></script>
+  <script defer src="explore.js"></script>
 </head>
 <body>
-  <a class="skip" href="#story-title">Skip to the story</a>
+  <a class="skip" href="#view-tabs">Skip to the StoryMap tabs</a>
   <div class="app-shell">
     <header class="masthead">
       <a class="brand" href="../">WORLD AIDS DAY <span>STORYMAPS</span></a>
@@ -24,6 +25,13 @@
       </nav>
     </header>
 
+    <nav id="view-tabs" class="view-tabs" role="tablist" aria-label="StoryMap sections">
+      <button id="tab-story" type="button" role="tab" aria-selected="true" aria-controls="story-panel">STORYMAP <span>1988–2026</span></button>
+      <button id="tab-news" type="button" role="tab" aria-selected="false" aria-controls="news-panel" tabindex="-1">NEWS <span>World AIDS Day reporting</span></button>
+      <button id="tab-statistics" type="button" role="tab" aria-selected="false" aria-controls="statistics-panel" tabindex="-1">STATISTICS <span>Trends and country map</span></button>
+    </nav>
+
+    <div id="story-panel" class="story-panel" role="tabpanel" aria-labelledby="tab-story">
     <nav class="timeline" aria-label="Interactive World AIDS Day timeline, 1988 to 2026">
       <div class="timeline-heading">
         <div><span class="eyebrow">TIME CONTEXT</span><strong id="timeline-current">1988</strong><span id="timeline-theme">A world united against AIDS</span></div>
@@ -83,6 +91,79 @@
         <p id="map-fallback" class="map-fallback" hidden>Map tiles are unavailable. The story and all sources remain usable in the timeline.</p>
       </section>
     </main>
+    </div>
+
+    <section id="news-panel" class="tab-page" role="tabpanel" aria-labelledby="tab-news" hidden>
+      <div class="page-content">
+        <p class="eyebrow">REPORTING ARCHIVE</p>
+        <h1>World AIDS Day in the news</h1>
+        <p class="page-intro">Selected reporting and commentary from major news outlets, grouped by publication year from newest to oldest. The links open the publishers’ original pages; article text and news photos are not reproduced here.</p>
+        <p class="page-note">This list mirrors <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/NEWS.md">NEWS.md ↗</a>. Publication year and reporting context may differ from the annual UNAIDS theme year.</p>
+        <div id="news-list" class="news-list" aria-live="polite"><p>Loading the article index…</p></div>
+      </div>
+    </section>
+
+    <section id="statistics-panel" class="tab-page" role="tabpanel" aria-labelledby="tab-statistics" hidden>
+      <div class="page-content stats-content">
+        <p class="eyebrow">GLOBAL HIV DATA · LATEST ESTIMATE YEAR 2025</p>
+        <h1>Statistics and trends</h1>
+        <p class="page-intro">Explore UNAIDS estimates for 1990–2025 and a country-level map of adult HIV prevalence. These measures describe the epidemic, not the number of World AIDS Day events. Estimates include uncertainty and can be revised in later releases.</p>
+
+        <div class="stat-kpis" aria-label="UNAIDS 2025 global estimates">
+          <div class="stat-kpi"><span>People living with HIV</span><strong>41.0 million</strong><small>35.3–47.5 million estimated range</small></div>
+          <div class="stat-kpi"><span>New HIV infections</span><strong>1.2 million</strong><small>0.95–1.7 million estimated range</small></div>
+          <div class="stat-kpi"><span>AIDS-related deaths</span><strong>570,000</strong><small>430,000–780,000 estimated range</small></div>
+          <div class="stat-kpi"><span>People receiving treatment</span><strong>32.1 million</strong><small>28.2–33.4 million estimated range</small></div>
+        </div>
+        <p class="stat-credit">2025 estimates: <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer">UNAIDS global fact sheet ↗</a>. Ranges are UNAIDS uncertainty bounds, not confidence intervals calculated by this site.</p>
+
+        <section class="stat-section" aria-labelledby="trend-title">
+          <div class="section-heading"><div><p class="eyebrow">1990–2025</p><h2 id="trend-title">Global trend</h2></div><a href="https://www.unaids.org/en/resources/documents/2026/HIV_estimates_with_uncertainty_bounds_1990-present" target="_blank" rel="noopener noreferrer">Open UNAIDS source ↗</a></div>
+          <div class="metric-controls" role="group" aria-label="Choose global trend indicator">
+            <button type="button" class="metric-button active" data-metric="newInfections" aria-pressed="true">New infections</button>
+            <button type="button" class="metric-button" data-metric="aidsDeaths" aria-pressed="false">AIDS-related deaths</button>
+            <button type="button" class="metric-button" data-metric="livingWithHiv" aria-pressed="false">Living with HIV</button>
+          </div>
+          <div class="chart-shell"><svg id="trend-chart" viewBox="0 0 820 330" role="img" aria-label="Global HIV trend chart, 1990 to 2025"></svg></div>
+          <p id="trend-summary" class="chart-summary" aria-live="polite"></p>
+          <p class="chart-note">The line uses rounded UNAIDS point estimates. The lighter band shows the published lower and upper estimates. Hover or focus a point for its year and value. The three indicators have different units and use separate vertical scales.</p>
+          <details class="data-details"><summary>Read the global values as a table</summary><div class="table-scroll"><table id="global-data-table"><thead><tr><th>Year</th><th>New infections</th><th>AIDS-related deaths</th><th>People living with HIV</th></tr></thead><tbody></tbody></table></div></details>
+        </section>
+
+        <section class="stat-section" aria-labelledby="region-title">
+          <div class="section-heading"><div><p class="eyebrow">2010–2025 CHANGE</p><h2 id="region-title">Progress differs by region</h2></div><a href="https://www.unaids.org/en/resources/documents/2026/2026-WAD-report" target="_blank" rel="noopener noreferrer">Open the 2026 UNAIDS report ↗</a></div>
+          <p>The global number of new HIV infections fell 42% between 2010 and 2025, but some regions saw increases. These are the regional percentage changes published in Figure 1.1 of the 2026 Global AIDS Update.</p>
+          <div id="region-chart" class="region-chart" role="img" aria-label="Regional percentage change in new HIV infections from 2010 to 2025"></div>
+          <p class="chart-note">Negative bars indicate fewer new infections; positive bars indicate more. These are changes in the estimated <em>number</em> of new infections, not changes in adult prevalence. The published percentages use UNAIDS's underlying estimates; this site does not recalculate them from rounded spreadsheet values.</p>
+        </section>
+
+        <section class="stat-section" aria-labelledby="country-map-title">
+          <div class="section-heading"><div><p class="eyebrow">COUNTRY SNAPSHOTS</p><h2 id="country-map-title">Adult HIV prevalence map</h2></div><a href="https://aidsinfo.unaids.org/" target="_blank" rel="noopener noreferrer">Explore full UNAIDS data ↗</a></div>
+          <p>Percent of adults ages 15–49 living with HIV. Select a year, then a country marker or name. Country markers use approximate reference coordinates; they do not mark people or event sites.</p>
+          <div class="map-controls"><label for="map-year">Year</label><select id="map-year"><option>1990</option><option>2000</option><option>2010</option><option selected>2025</option></select><label for="map-country">Country</label><select id="map-country"><option value="">Choose a country</option></select><span id="map-count"></span></div>
+          <div class="stat-map-layout"><div id="stats-map" class="stats-map" role="region" aria-label="Country markers colored by adult HIV prevalence"></div><aside class="country-detail" aria-live="polite"><p class="eyebrow">SELECTED COUNTRY</p><h3 id="country-name">Choose a country</h3><strong id="country-value">—</strong><p id="country-year-note">Select a marker or country name to see the published value.</p><p>Values of “&lt;0.1%” are reported below the publication threshold; they are not zero.</p><a id="country-source" href="https://www.unaids.org/en/resources/documents/2026/HIV_estimates_with_uncertainty_bounds_1990-present" target="_blank" rel="noopener noreferrer">UNAIDS estimates ↗</a></aside></div>
+          <div class="map-legend" aria-label="Adult prevalence legend"><span><i class="bin bin-low"></i>&lt;0.1%</span><span><i class="bin bin-one"></i>0.1–0.9%</span><span><i class="bin bin-two"></i>1–4.9%</span><span><i class="bin bin-three"></i>5–9.9%</span><span><i class="bin bin-four"></i>10% or more</span></div>
+          <p class="chart-note">Only countries with a published estimate for the selected year appear. Missing estimates are omitted, not treated as zero. The map uses UNAIDS 2026 estimates and <a href="https://api.worldbank.org/v2/country?format=json&amp;per_page=400" target="_blank" rel="noopener noreferrer">World Bank country reference coordinates ↗</a>.</p>
+        </section>
+
+        <section class="stat-section" aria-labelledby="full-data-title">
+          <div class="section-heading"><div><p class="eyebrow">MORE DATA</p><h2 id="full-data-title">Where to explore full country-by-country time series</h2></div></div>
+          <p>Full multi-year country tables span more than 170 reporting countries and decades of data. Use the source portals for complete breakdowns, definitions, downloads, and revisions.</p>
+          <div class="source-grid">
+            <a href="https://www.unaids.org/en/resources/fact-sheet" target="_blank" rel="noopener noreferrer"><strong>UNAIDS fact sheet</strong><span>Global and regional estimates, downloadable 1990–2025 spreadsheet, and AIDSinfo links. ↗</span></a>
+            <a href="https://aidsinfo.unaids.org/" target="_blank" rel="noopener noreferrer"><strong>UNAIDS AIDSinfo</strong><span>Country, region, and indicator series with filters and downloads. ↗</span></a>
+            <a href="https://www.who.int/data/gho/data/themes/hiv-aids" target="_blank" rel="noopener noreferrer"><strong>WHO Global Health Observatory</strong><span>HIV burden, mortality, testing, and related indicators. ↗</span></a>
+            <a href="https://www.cdc.gov/nchhstp/about/atlasplus.html" target="_blank" rel="noopener noreferrer"><strong>CDC AtlasPlus</strong><span>U.S. surveillance maps, charts, tables, and downloads. ↗</span></a>
+            <a href="https://www.amfar.org/statistics-worldwide/" target="_blank" rel="noopener noreferrer"><strong>amfAR worldwide statistics</strong><span>Accessible global and regional context, drawing on UNAIDS. ↗</span></a>
+            <a href="https://data.worldbank.org/indicator/SH.DYN.AIDS.ZS" target="_blank" rel="noopener noreferrer"><strong>World Bank country indicator</strong><span>Adult HIV prevalence series, sourced from UNAIDS, with CSV and map views. ↗</span></a>
+            <a href="https://blogs.worldbank.org/en/opendata/3-important-charts-world-aids-day" target="_blank" rel="noopener noreferrer"><strong>World Bank World AIDS Day charts</strong><span>Historical context from a 2020 data story; figures reflect its publication date. ↗</span></a>
+            <a href="https://www.unaids.org/en/resources/documents/2026/2026-WAD-report" target="_blank" rel="noopener noreferrer"><strong>2026 Global AIDS Update</strong><span>Current 2025 figures and regional trends in the World AIDS Day report. ↗</span></a>
+            <a href="https://www.unaids.org/en/UNAIDS-global-AIDS-update-2025" target="_blank" rel="noopener noreferrer"><strong>2025 Global AIDS Update</strong><span>Regional gaps, prevention tools, and financing analysis using 2024 estimates. ↗</span></a>
+          </div>
+          <p class="stat-credit">See the <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/storymap/STATISTICS_SOURCES.md">statistics methods and source notes ↗</a> for extraction columns, coverage, and attribution. Checked November 30, 2026.</p>
+        </section>
+      </div>
+    </section>
   </div>
 
   <section class="more" aria-labelledby="more-title">

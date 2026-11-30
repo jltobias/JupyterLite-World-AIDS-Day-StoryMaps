@@ -9,10 +9,13 @@ root = Path(__file__).resolve().parents[1]
 themes = json.loads((root / "storymap/themes.json").read_text(encoding="utf-8"))
 photos = json.loads((root / "storymap/photos.json").read_text(encoding="utf-8"))
 news = (root / "NEWS.md").read_text(encoding="utf-8")
+news_items = json.loads((root / "storymap/news.json").read_text(encoding="utf-8"))
+statistics = json.loads((root / "storymap/statistics-data.json").read_text(encoding="utf-8"))
 book = (root / "book/themes.md").read_text(encoding="utf-8")
 notebook = json.loads((root / "lite/files/World_AIDS_Day_Themes.ipynb").read_text(encoding="utf-8"))
 html = (root / "storymap/index.html").read_text(encoding="utf-8")
 js = (root / "storymap/story.js").read_text(encoding="utf-8")
+explore_js = (root / "storymap/explore.js").read_text(encoding="utf-8")
 
 assert [row["year"] for row in themes] == list(range(1988, 2027))
 assert all(f"| [{row['year']}]" in book for row in themes)
@@ -31,8 +34,24 @@ assert (root / "book/news.md").read_text(encoding="utf-8").startswith("# World A
 news_years = [int(year) for year in re.findall(r"^## (\d{4})$", news, flags=re.MULTILINE)]
 assert news_years and news_years == sorted(news_years, reverse=True), "NEWS.md years must descend"
 assert news.count("](https://") >= 10, "NEWS.md needs a substantive set of publisher links"
-missing_ids = sorted(set(re.findall(r'\$\("([^"]+)"\)', js)) - set(re.findall(r'id="([^"]+)"', html)))
+assert len(news_items) >= 15 and len(news_items) == sum(line.startswith("- **") for line in news.splitlines())
+assert [item["year"] for item in news_items] == sorted((item["year"] for item in news_items), reverse=True)
+assert all(item["url"] in news for item in news_items)
+assert [row["year"] for row in statistics["global"]] == list(range(1990, 2026))
+assert len(statistics["countries"]) >= 140
+assert statistics["mapYears"] == [1990, 2000, 2010, 2025]
+assert all(len(row[key]) == 3 and row[key][1] <= row[key][0] <= row[key][2] for row in statistics["global"] for key in ("newInfections", "aidsDeaths", "livingWithHiv"))
+assert statistics["global"][-1]["newInfections"][0] == 1_200_000
+assert statistics["global"][-1]["aidsDeaths"][0] == 570_000
+assert statistics["global"][-1]["livingWithHiv"][0] == 41_000_000
+assert len(statistics["regionalNewInfectionChange"]) == 8
+assert {row["region"]: row["percent"] for row in statistics["regionalNewInfectionChange"]}["Middle East and North Africa"] == 78
+assert all(-90 <= row["lat"] <= 90 and -180 <= row["lon"] <= 180 for row in statistics["countries"])
+assert all(str(year) in {str(y) for y in statistics["mapYears"]} for row in statistics["countries"] for year in row["adultPrevalence"])
+assert all(value == "<0.1" or isinstance(value, (int, float)) and value >= 0 for row in statistics["countries"] for value in row["adultPrevalence"].values())
+assert all(f'id="tab-{tab}"' in html and f'id="{tab}-panel"' in html for tab in ("story", "news", "statistics"))
+missing_ids = sorted(set(re.findall(r'\$\("([^"]+)"\)', js + explore_js)) - set(re.findall(r'id="([^"]+)"', html)))
 assert not missing_ids, f"StoryMap JavaScript references missing HTML IDs: {missing_ids}"
-for path in ("index.html", "storymap/index.html", "book/_config.yml", "book/_toc.yml", "README.md", "REFERENCES.md", "NEWS.md"):
+for path in ("index.html", "storymap/index.html", "storymap/STATISTICS_SOURCES.md", "book/_config.yml", "book/_toc.yml", "README.md", "REFERENCES.md", "NEWS.md"):
     assert (root / path).is_file(), path
-print(f"Validated 39 themes, {len(photos)} distinct dated images, news page, and StoryMap element links")
+print(f"Validated 39 themes, {len(photos)} images, {len(news_items)} news links, 36 global years, {len(statistics['countries'])} mapped countries, and StoryMap tabs")

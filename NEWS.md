@@ -2,6 +2,8 @@
 
 Selected reporting and commentary, ordered by **publication year, newest first**. Links lead to the publishers' own pages; article text and news photographs are not reproduced here. Coverage reflects the reporting context of its publication date and may use national campaign wording that differs from the [UNAIDS annual theme archive](https://www.unaids.org/en/World_AIDS_Day). Checked November 30, 2026.
 
+[Browse these articles in the StoryMap NEWS tab](https://jltobias.github.io/JupyterLite-World-AIDS-Day-StoryMaps/storymap/#news).
+
 ## 2026
 
 - **November 29 · TIME, opinion:** [We Can Still End AIDS in America](https://time.com/article/2026/11/29/we-can-still-end-aids-in-america/). An argument about access to HIV testing, prevention, and care ahead of World AIDS Day.

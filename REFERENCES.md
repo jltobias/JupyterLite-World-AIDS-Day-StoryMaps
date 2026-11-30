@@ -23,7 +23,7 @@ Selected primary publications and historical overviews for the [StoryMap](storym
 
 ## Data and contemporary context
 
-14. **UNAIDS.** [*Global HIV & AIDS statistics—Fact sheet*](https://www.unaids.org/en/resources/fact-sheet). Current estimates, reporting period, and uncertainty bounds. The StoryMap does not reproduce these counts.
+14. **UNAIDS.** [*Global HIV & AIDS statistics—Fact sheet*](https://www.unaids.org/en/resources/fact-sheet). Current estimates, reporting period, and uncertainty bounds. The StoryMap's 2025 headline cards follow this source.
 15. **UNAIDS.** [*AIDSinfo: Epidemic & Response*](https://aidsinfo.unaids.org/?chp=false) and [dataset guidance](https://aidsinfo.unaids.org/dataset). Source for linked 2D HIV data maps. Cite the exact indicator, country, year, release, and uncertainty interval when using values.
 16. **World Health Organization / TDR.** [*Beyond the red ribbon: the new realities of AIDS*](https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids). *Global Health Matters* podcast, July 21, 2026; audio and transcripts linked, not copied.
 17. **UNAIDS.** [*Videos*](https://www.unaids.org/en/resources/multimediacentre/videos). Publisher-hosted multimedia collection linked by the StoryMap.
@@ -31,3 +31,5 @@ Selected primary publications and historical overviews for the [StoryMap](storym
 ## Media and map attribution
 
 The dated image catalog and complete creator, license, source, and geography credits are in [StoryMap SOURCES.md](storymap/SOURCES.md) and [photos.json](storymap/photos.json). The splash artwork is original to this repository. The red ribbon's historical design is credited to the Visual AIDS Artists' Caucus. Map tiles are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Selected publisher-hosted journalism is linked in [NEWS.md](NEWS.md).
+
+The StoryMap's trend chart and country map use the [UNAIDS 2026 HIV estimates workbook](https://www.unaids.org/en/resources/documents/2026/HIV_estimates_with_uncertainty_bounds_1990-present). The regional comparison follows Figure 1.1 of UNAIDS, [*Ending AIDS Starts With Access: Global AIDS Update 2026*](https://www.unaids.org/en/resources/documents/2026/2026-WAD-report), November 24, 2026. See [statistics sources and extraction notes](storymap/STATISTICS_SOURCES.md) for the workbook columns, map coordinates, uncertainty bounds, and links to CDC, WHO, amfAR, World Bank, and other data portals.

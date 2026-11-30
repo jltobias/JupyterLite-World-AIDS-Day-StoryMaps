@@ -100,7 +100,8 @@ function select(index, moveFocus = false) {
   button.scrollIntoView({block: "nearest", inline: "center", behavior: reducedMotion ? "instant" : "smooth"});
   $("story-scroll").scrollTop = 0;
   if (moveFocus) $("story-title").focus();
-  if (map) {
+  if (map && !$("story-panel").hidden) {
+    map.invalidateSize();
     mapMarkers.forEach(({pin, year, kind}) => pin.setStyle({
       radius: year === item.year ? 11 : 7,
       color: "#fff",
@@ -117,8 +118,14 @@ function select(index, moveFocus = false) {
     } else if (reducedMotion) map.setView([18, 10], 2);
     else map.flyTo([18, 10], 2, {duration: .6});
   }
-  if (location.hash !== `#${item.year}`) history.replaceState(null, "", `#${item.year}`);
+  if (!["#news", "#statistics"].includes(location.hash) && location.hash !== `#${item.year}`) history.replaceState(null, "", `#${item.year}`);
 }
+window.refreshStoryMap = () => {
+  if (map && !$("story-panel").hidden && themes.length) {
+    map.invalidateSize();
+    select(current);
+  }
+};
 async function start() {
   try {
     const [response, photoResponse] = await Promise.all([fetch("themes.json"), fetch("photos.json")]);
