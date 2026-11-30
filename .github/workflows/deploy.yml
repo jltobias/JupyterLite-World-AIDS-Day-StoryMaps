@@ -13,6 +13,7 @@ on:
       - "requirements-site.txt"
       - "README.md"
       - "REFERENCES.md"
+      - "NEWS.md"
       - "index.html"
   workflow_dispatch:
 
@@ -43,6 +44,7 @@ jobs:
         run: |
           python scripts/build_theme_book.py
           python scripts/build_lite_contents.py
+          python scripts/build_news_book.py
           python scripts/validate_site.py
       - name: Build Jupyter Book
         run: jupyter-book build book -W --keep-going
@@ -63,6 +65,8 @@ jobs:
           test -s _site/book/index.html
           test -s _site/lite/lab/index.html
           test -s _site/lite/files/themes.json
+          test -s _site/book/news.html
+          test -s _site/storymap/photos.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -42,13 +42,15 @@
           <div class="eyebrow-row"><span id="era" class="eyebrow"></span><span id="counter" class="counter"></span></div>
           <h1 id="story-title" tabindex="-1">World AIDS Day</h1>
           <p id="story-year" class="story-year"></p>
-          <figure class="story-photo">
+          <figure id="story-photo" class="story-photo">
             <img id="photo-image" alt="" loading="eager" decoding="async" width="960">
             <figcaption>
+              <strong id="photo-context"></strong>
               <span id="photo-caption"></span>
               <small><span id="photo-creator"></span> · <a id="photo-source" target="_blank" rel="noopener noreferrer">Wikimedia Commons image</a> · <a id="photo-license" target="_blank" rel="noopener noreferrer">license</a> · Wikimedia Commons preview; no file edits.</small>
             </figcaption>
           </figure>
+          <div id="photo-empty" class="photo-empty" hidden><span class="eyebrow">IMAGE ARCHIVE</span><strong>No verified event photo for this year</strong><p>The annual theme remains in the timeline. A local photograph will appear here when its date, place, and reuse terms can be verified.</p></div>
           <p id="story-summary" class="lead"></p>
           <section id="milestone" class="milestone" hidden aria-labelledby="milestone-title">
             <p class="eyebrow">PLACE-BASED MILESTONE</p>
@@ -69,7 +71,7 @@
             <p>The theme list follows UNAIDS wording. The narrative summarizes broad changes; it does not claim that a theme caused those changes.</p>
           </div>
           <p id="upcoming" class="upcoming" hidden>As of November 30, 2026, this theme has been announced; the December 1 observance has not yet occurred.</p>
-          <p class="method-note">The timeline includes all 39 annual themes. Photos are dated illustrations of a period or symbol, with captions explaining their relationship to the selected year. Pins use city centers for three documented events, never patient locations or epidemic rates. <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/storymap/SOURCES.md">Methods and image credits ↗</a></p>
+          <p class="method-note">The timeline includes all 39 annual themes. Dated photos show local examples, not the origin or reach of a global theme. Pins use approximate city centers for documented events and photo locations, never patient locations or epidemic rates. <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/storymap/SOURCES.md">Methods and image credits ↗</a></p>
         </div>
         <div class="controls"><button id="prev" type="button">← Previous</button><span id="progress">Year 1988 of 2026</span><button id="next" type="button">Next →</button></div>
       </article>
@@ -92,6 +94,7 @@
       <a href="https://sandcastle.cesium.com/">Explore 3D scenes and globe · Cesium <span>↗</span></a>
       <a href="https://www.unaids.org/en/resources/multimediacentre/videos">Watch UNAIDS videos <span>↗</span></a>
       <a href="https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids">Listen to a WHO/TDR podcast <span>↗</span></a>
+      <a href="../book/news.html">Read World AIDS Day news <span>↗</span></a>
     </div>
     <p class="method">External 2D, 3D, globe, video, and audio links open their publishers’ experiences. Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This independent project is not affiliated with CDC, UNAIDS, or WHO.</p>
   </section>

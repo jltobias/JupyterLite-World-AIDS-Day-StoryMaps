@@ -30,4 +30,4 @@ Selected primary publications and historical overviews for the [StoryMap](storym
 
 ## Media and map attribution
 
-The exact four Creative Commons image credits, license links, captions, and map method are in [StoryMap SOURCES.md](storymap/SOURCES.md). The splash artwork is original to this repository. The red ribbon's historical design is credited to the Visual AIDS Artists' Caucus. Map tiles are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+The dated image catalog and complete creator, license, source, and geography credits are in [StoryMap SOURCES.md](storymap/SOURCES.md) and [photos.json](storymap/photos.json). The splash artwork is original to this repository. The red ribbon's historical design is credited to the Visual AIDS Artists' Caucus. Map tiles are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Selected publisher-hosted journalism is linked in [NEWS.md](NEWS.md).

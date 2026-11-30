@@ -1,11 +1,5 @@
 /* Historical theme wording: UNAIDS World AIDS Day theme archive. */
-/* Commons-hosted originals. Each caption states the image's actual date and scope. */
-const photos = [
-  {through: 1990, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Tom_Bradley.jpg/960px-Tom_Bradley.jpg", alt: "Mayor Tom Bradley speaking at AIDS Walk Los Angeles in 1988", caption: "AIDS Walk Los Angeles, 1988. Community response in the same year as the first World AIDS Day; this is not the London summit.", creator: "Mr Flikker", source: "https://commons.wikimedia.org/wiki/File:Tom_Bradley.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/"},
-  {through: 2017, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Red_Ribbon_on_the_HUD_headquarters.jpg/960px-Red_Ribbon_on_the_HUD_headquarters.jpg", alt: "Large red HIV awareness ribbon on the HUD headquarters in Washington, D.C.", caption: "A red ribbon displayed in Washington, D.C., in 2006. It illustrates the symbol created by Visual AIDS artists in 1991; it does not depict the creation event or this selected year's campaign.", creator: "dbking", source: "https://commons.wikimedia.org/wiki/File:Red_Ribbon_on_the_HUD_headquarters.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/"},
-  {through: 2022, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/2018.11.30_World_AIDS_Day%2C_Washington%2C_DC_USA_08638_%2832258183348%29.jpg/960px-2018.11.30_World_AIDS_Day%2C_Washington%2C_DC_USA_08638_%2832258183348%29.jpg", alt: "Dominique Jackson at a 2018 World AIDS Day event in Washington, D.C.", caption: "Dominique Jackson at a World AIDS Day event in Washington, D.C., November 30, 2018. This image is historical context and does not depict every year in this section.", creator: "Ted Eytan", source: "https://commons.wikimedia.org/wiki/File:2018.11.30_World_AIDS_Day,_Washington,_DC_USA_08638_(32258183348).jpg", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/"},
-  {through: 2026, url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Aids-day.jpg/960px-Aids-day.jpg", alt: "Illustrative World AIDS Day artwork showing hands and a ribbon", caption: "World AIDS Day stock artwork created in 2019. It is an illustration, not a photograph of the selected year's observance.", creator: "mohamed mohamed mahmoud hassan", source: "https://commons.wikimedia.org/wiki/File:Aids-day.jpg", license: "CC0 1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/"}
-];
+/* One Commons file per documented year; no image is reused for another year. */
 const milestones = {
   1988: {
     title: "The first World AIDS Day",
@@ -48,8 +42,8 @@ const eras = [
   {through: 2026, label: "Solidarity and equity · 2020–2026", summary: "Recent campaigns address pandemic-era solidarity, inequalities, community leadership, rights, disruption, and access. The 2026 theme was published before the December 1 observance."}
 ];
 const $ = id => document.getElementById(id);
-let themes = [], current = 0, map = null;
-const mapMarkers = new Map();
+let themes = [], photos = [], current = 0, map = null;
+const mapMarkers = [];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function safeText(id, value) { $(id).textContent = value; }
 function select(index, moveFocus = false) {
@@ -65,14 +59,19 @@ function select(index, moveFocus = false) {
   safeText("timeline-theme", item.theme);
   $("year-slider").value = item.year;
   safeText("story-summary", era.summary);
-  const photo = photos.find(p => item.year <= p.through);
-  $("photo-image").src = photo.url;
-  $("photo-image").alt = photo.alt;
-  safeText("photo-caption", photo.caption);
-  safeText("photo-creator", photo.creator);
-  $("photo-source").href = photo.source;
-  $("photo-license").href = photo.licenseUrl;
-  safeText("photo-license", photo.license);
+  const photo = photos.find(p => item.year === p.year);
+  $("story-photo").hidden = !photo;
+  $("photo-empty").hidden = !!photo;
+  if (photo) {
+    $("photo-image").src = photo.url;
+    $("photo-image").alt = photo.alt;
+    safeText("photo-context", `${photo.place || "Historical campaign artifact"} · ${photo.date}`);
+    safeText("photo-caption", photo.caption);
+    safeText("photo-creator", photo.creator);
+    $("photo-source").href = photo.source;
+    $("photo-license").href = photo.licenseUrl;
+    safeText("photo-license", photo.license);
+  } else $("photo-image").removeAttribute("src");
   safeText("progress", `${item.year} of ${themes.at(-1).year}`);
   $("upcoming").hidden = item.year !== 2026;
   $("milestone").hidden = !event;
@@ -88,8 +87,8 @@ function select(index, moveFocus = false) {
     safeText("campaign-note-text", campaignNote.text);
     $("campaign-note-source").href = campaignNote.source;
   }
-  safeText("map-title", event ? event.place.split(" · ")[0] : "World view");
-  safeText("map-detail", event ? "A city-center marker for a documented historical milestone." : "This year’s theme is global; no country is implied.");
+  safeText("map-title", event ? event.place.split(" · ")[0] : photo?.place || "World view");
+  safeText("map-detail", event ? "Documented historical milestone. The photo may depict a different place." : photo?.coordinates ? "Photographed local example; the annual theme is global." : photo ? "The file does not document a precise site, so no photo pin is shown." : "This year’s theme is global; no country is implied.");
   $("prev").disabled = index === 0;
   $("next").disabled = index === themes.length - 1;
   document.querySelectorAll(".year-button").forEach((button, i) => {
@@ -102,16 +101,19 @@ function select(index, moveFocus = false) {
   $("story-scroll").scrollTop = 0;
   if (moveFocus) $("story-title").focus();
   if (map) {
-    mapMarkers.forEach((pin, year) => pin.setStyle({
+    mapMarkers.forEach(({pin, year, kind}) => pin.setStyle({
       radius: year === item.year ? 11 : 7,
       color: "#fff",
       weight: year === item.year ? 3 : 2,
-      fillColor: year === item.year ? "#c34b60" : "#0a6875",
+      fillColor: year === item.year ? "#c34b60" : kind === "milestone" ? "#9d2949" : "#0a6875",
       fillOpacity: 1
     }));
     if (event) {
       if (reducedMotion) map.setView(event.coordinates, event.zoom);
       else map.flyTo(event.coordinates, event.zoom, {duration: .6});
+    } else if (photo?.coordinates) {
+      if (reducedMotion) map.setView(photo.coordinates, 5);
+      else map.flyTo(photo.coordinates, 5, {duration: .6});
     } else if (reducedMotion) map.setView([18, 10], 2);
     else map.flyTo([18, 10], 2, {duration: .6});
   }
@@ -119,9 +121,10 @@ function select(index, moveFocus = false) {
 }
 async function start() {
   try {
-    const response = await fetch("themes.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const [response, photoResponse] = await Promise.all([fetch("themes.json"), fetch("photos.json")]);
+    if (!response.ok || !photoResponse.ok) throw new Error(`Theme HTTP ${response.status}; photo HTTP ${photoResponse.status}`);
     themes = await response.json();
+    photos = await photoResponse.json();
     const list = $("year-list");
     for (const [index, item] of themes.entries()) {
       const button = document.createElement("button");
@@ -146,7 +149,14 @@ async function start() {
         const pin = L.circleMarker(event.coordinates, {radius: 7, color: "#fff", weight: 2, fillColor: "#0a6875", fillOpacity: 1}).addTo(map);
         pin.bindTooltip(`${year}: ${event.title}`);
         pin.on("click", () => select(themes.findIndex(item => item.year === Number(year))));
-        mapMarkers.set(Number(year), pin);
+        mapMarkers.push({pin, year: Number(year), kind: "milestone"});
+      }
+      for (const photo of photos) {
+        if (!photo.coordinates) continue;
+        const pin = L.circleMarker(photo.coordinates, {radius: 7, color: "#fff", weight: 2, fillColor: "#0a6875", fillOpacity: 1}).addTo(map);
+        pin.bindTooltip(`${photo.year}: ${photo.place} · photographed example`);
+        pin.on("click", () => select(themes.findIndex(item => item.year === photo.year)));
+        mapMarkers.push({pin, year: photo.year, kind: "photo"});
       }
     } else $("map-fallback").hidden = false;
     const requested = themes.findIndex(t => `#${t.year}` === location.hash);
