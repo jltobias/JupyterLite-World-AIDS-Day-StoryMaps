@@ -34,6 +34,7 @@ with sync_playwright() as playwright:
     page.locator('#tab-news[aria-selected="true"]').wait_for()
     page.locator(".news-card").first.wait_for()
     assert len(page.locator(".news-card").all()) >= 15
+    assert page.locator(".news-card a[href*='advocate.com']").count() == 1
     assert page.locator("#tab-news").get_attribute("aria-selected") == "true"
     page.locator("#tab-story").click()
     page.locator('#tab-story[aria-selected="true"]').wait_for()
@@ -44,7 +45,8 @@ with sync_playwright() as playwright:
     assert not page.locator("#story-photo").is_hidden()
     page.goto(base + "#1991", wait_until="domcontentloaded")
     page.locator("#photo-empty:not([hidden])").wait_for()
-    assert page.locator("#photo-archive-links .archive-links a").count() == 4
+    assert page.locator("#photo-archive-links .archive-links a").count() == 5
+    assert page.locator("#photo-archive-links a[href*='advocate.com']").count() == 1
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844})
     mobile.on("pageerror", lambda error: errors.append(error.stack or str(error)) if len(errors) < 3 else None)
