@@ -1,6 +1,6 @@
 # References: World AIDS Day, 1988–2026
 
-Selected primary publications and authoritative histories for the [StoryMap](storymap/) and [Jupyter Book](book/index.md). Accessed November 30, 2026. The annual theme wording is taken from UNAIDS; other sources add context and may use different titles for a given year's campaign.
+Selected primary publications and historical overviews for the [StoryMap](storymap/) and [Jupyter Book](book/index.md). Accessed November 30, 2026. The annual theme wording is taken from UNAIDS; other sources add context and may use different titles for a given year's campaign.
 
 ## Founding and early history
 
@@ -13,18 +13,20 @@ Selected primary publications and authoritative histories for the [StoryMap](sto
 ## Annual campaigns and institutions
 
 6. **UNAIDS.** [*World AIDS Day*](https://www.unaids.org/en/World_AIDS_Day). Complete annual theme list, 1988–2026; the authoritative source transcribed into this project's `storymap/themes.json`.
-7. **UNAIDS.** [*The First 10 Years*](https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf). 2008. Chapter 3 describes UNAIDS becoming operational on January 1, 1996, with a Geneva secretariat.
-8. **UNAIDS.** [*World AIDS Day 2026: Ending AIDS starts with access*](https://www.unaids.org/en/2026-world-aids-day). Current campaign page and explanation of the announced theme.
-9. **Centers for Disease Control and Prevention.** [*World AIDS Day*](https://www.cdc.gov/world-aids-day/index.html). U.S. public-health overview, origin, observance, and partner links. Its displayed 2024 campaign wording differs from the UNAIDS archive wording used in this tour.
-10. **World Health Organization.** [*World AIDS Day campaign archive*](https://www.who.int/campaigns/world-aids-day/). Campaign pages for recent years; compare regional and agency wording before labeling a theme.
-11. **HIV.gov.** [*A Timeline of HIV and AIDS*](https://www.hiv.gov/hiv-basics/overview/history/hiv-and-aids-timeline/). U.S.-focused HIV/AIDS chronology. Useful context, not a complete global history or a substitute for the annual theme source.
+7. **UNAIDS.** [*The First 10 Years*](https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf). 2008. Chapter 3 describes UNAIDS becoming operational on January 1, 1996, the launch of the year-round World AIDS Campaign in 1997, and the transfer of running responsibility to an independent organization in 2005.
+8. **UNAIDS Programme Coordinating Board.** [*Update on the World AIDS Campaign*](https://files.unaids.org/en/media/unaids/contentassets/dataimport/governance/pcb03/pcb_16_04_05-3_en.pdf). Document UNAIDS/PCB(16)/04.5.3, 2004. Contemporary account of plans for the campaign's independent phase.
+9. **UNAIDS.** [*World AIDS Day 2026: Ending AIDS starts with access*](https://www.unaids.org/en/2026-world-aids-day). Current campaign page and explanation of the announced theme.
+10. **Centers for Disease Control and Prevention.** [*World AIDS Day*](https://www.cdc.gov/world-aids-day/index.html). U.S. public-health overview, origin, observance, and partner links. Its displayed 2024 campaign wording differs from the UNAIDS archive wording used in this tour.
+11. **World Health Organization.** [*World AIDS Day campaign archive*](https://www.who.int/campaigns/world-aids-day/). Campaign pages for recent years; compare regional and agency wording before labeling a theme.
+12. **HIV.gov.** [*A Timeline of HIV and AIDS*](https://www.hiv.gov/hiv-basics/overview/history/hiv-and-aids-timeline/). U.S.-focused HIV/AIDS chronology. Useful context, not a complete global history or a substitute for the annual theme source.
+13. **Wikipedia contributors.** [*World AIDS Day*](https://en.wikipedia.org/wiki/World_AIDS_Day). Secondary overview consulted for the campaign-history section; dates and displayed themes were checked against WHO and UNAIDS publications above.
 
 ## Data and contemporary context
 
-12. **UNAIDS.** [*Global HIV & AIDS statistics—Fact sheet*](https://www.unaids.org/en/resources/fact-sheet). Current estimates, reporting period, and uncertainty bounds. The StoryMap does not reproduce these counts.
-13. **UNAIDS.** [*AIDSinfo: Epidemic & Response*](https://aidsinfo.unaids.org/?chp=false) and [dataset guidance](https://aidsinfo.unaids.org/dataset). Source for linked 2D HIV data maps. Cite the exact indicator, country, year, release, and uncertainty interval when using values.
-14. **World Health Organization / TDR.** [*Beyond the red ribbon: the new realities of AIDS*](https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids). *Global Health Matters* podcast, July 21, 2026; audio and transcripts linked, not copied.
-15. **UNAIDS.** [*Videos*](https://www.unaids.org/en/resources/multimediacentre/videos). Publisher-hosted multimedia collection linked by the StoryMap.
+14. **UNAIDS.** [*Global HIV & AIDS statistics—Fact sheet*](https://www.unaids.org/en/resources/fact-sheet). Current estimates, reporting period, and uncertainty bounds. The StoryMap does not reproduce these counts.
+15. **UNAIDS.** [*AIDSinfo: Epidemic & Response*](https://aidsinfo.unaids.org/?chp=false) and [dataset guidance](https://aidsinfo.unaids.org/dataset). Source for linked 2D HIV data maps. Cite the exact indicator, country, year, release, and uncertainty interval when using values.
+16. **World Health Organization / TDR.** [*Beyond the red ribbon: the new realities of AIDS*](https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids). *Global Health Matters* podcast, July 21, 2026; audio and transcripts linked, not copied.
+17. **UNAIDS.** [*Videos*](https://www.unaids.org/en/resources/multimediacentre/videos). Publisher-hosted multimedia collection linked by the StoryMap.
 
 ## Media and map attribution
 

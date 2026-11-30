@@ -29,6 +29,18 @@ const milestones = {
     source: "https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf"
   }
 };
+const campaignNotes = {
+  1997: {
+    title: "A year-round World AIDS Campaign",
+    text: "UNAIDS and its cosponsors launched the World AIDS Campaign to sustain communication and advocacy beyond the annual December 1 observance.",
+    source: "https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf"
+  },
+  2005: {
+    title: "Campaign responsibility transfers",
+    text: "UNAIDS records that responsibility for running the World AIDS Campaign passed to an independent Amsterdam-based organization in 2005, following a decision documented in 2004.",
+    source: "https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf"
+  }
+};
 const eras = [
   {through: 1999, label: "The first decade · 1988–1999", summary: "The early themes call for a united response, shared responsibility, and attention to women, families, children, and young people. Read each slogan as a record of the campaign's public priorities in its own year."},
   {through: 2010, label: "Promises and access · 2000–2010", summary: "Themes shift toward stigma, women and girls, accountability, leadership, universal access, and human rights. Their wording charts a changing public agenda, while experiences differed across communities and countries."},
@@ -36,17 +48,22 @@ const eras = [
   {through: 2026, label: "Solidarity and equity · 2020–2026", summary: "Recent campaigns address pandemic-era solidarity, inequalities, community leadership, rights, disruption, and access. The 2026 theme was published before the December 1 observance."}
 ];
 const $ = id => document.getElementById(id);
-let themes = [], current = 0, map = null, marker = null;
+let themes = [], current = 0, map = null;
+const mapMarkers = new Map();
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function safeText(id, value) { $(id).textContent = value; }
 function select(index, moveFocus = false) {
   if (index < 0 || index >= themes.length) return;
   current = index;
-  const item = themes[index], event = milestones[item.year];
+  const item = themes[index], event = milestones[item.year], campaignNote = campaignNotes[item.year];
   const era = eras.find(group => item.year <= group.through);
   safeText("era", era.label);
   safeText("story-year", item.year);
   safeText("counter", `${index + 1} of ${themes.length}`);
   safeText("story-title", item.theme);
+  safeText("timeline-current", item.year);
+  safeText("timeline-theme", item.theme);
+  $("year-slider").value = item.year;
   safeText("story-summary", era.summary);
   const photo = photos.find(p => item.year <= p.through);
   $("photo-image").src = photo.url;
@@ -56,7 +73,7 @@ function select(index, moveFocus = false) {
   $("photo-source").href = photo.source;
   $("photo-license").href = photo.licenseUrl;
   safeText("photo-license", photo.license);
-  safeText("progress", `${item.year} / ${themes.at(-1).year}`);
+  safeText("progress", `${item.year} of ${themes.at(-1).year}`);
   $("upcoming").hidden = item.year !== 2026;
   $("milestone").hidden = !event;
   if (event) {
@@ -65,24 +82,38 @@ function select(index, moveFocus = false) {
     safeText("milestone-place", event.place);
     $("milestone-source").href = event.source;
   }
+  $("campaign-note").hidden = !campaignNote;
+  if (campaignNote) {
+    safeText("campaign-note-title", campaignNote.title);
+    safeText("campaign-note-text", campaignNote.text);
+    $("campaign-note-source").href = campaignNote.source;
+  }
   safeText("map-title", event ? event.place.split(" · ")[0] : "World view");
   safeText("map-detail", event ? "A city-center marker for a documented historical milestone." : "This year’s theme is global; no country is implied.");
   $("prev").disabled = index === 0;
   $("next").disabled = index === themes.length - 1;
   document.querySelectorAll(".year-button").forEach((button, i) => {
-    if (i === index) button.setAttribute("aria-current", "true");
+    button.classList.toggle("active", i === index);
+    if (i === index) button.setAttribute("aria-current", "step");
     else button.removeAttribute("aria-current");
   });
   const button = document.querySelectorAll(".year-button")[index];
-  button.scrollIntoView({block: "nearest", inline: "nearest"});
+  button.scrollIntoView({block: "nearest", inline: "center", behavior: reducedMotion ? "instant" : "smooth"});
+  $("story-scroll").scrollTop = 0;
   if (moveFocus) $("story-title").focus();
   if (map) {
-    if (marker) map.removeLayer(marker);
+    mapMarkers.forEach((pin, year) => pin.setStyle({
+      radius: year === item.year ? 11 : 7,
+      color: "#fff",
+      weight: year === item.year ? 3 : 2,
+      fillColor: year === item.year ? "#c34b60" : "#0a6875",
+      fillOpacity: 1
+    }));
     if (event) {
-      marker = L.circleMarker(event.coordinates, {radius: 10, color: "#fff", weight: 3, fillColor: "#cb3150", fillOpacity: 1}).addTo(map);
-      marker.bindPopup(`<strong>${event.title}</strong><br>${event.place}`);
-      map.flyTo(event.coordinates, event.zoom, {duration: .6});
-    } else { marker = null; map.flyTo([18, 10], 2, {duration: .6}); }
+      if (reducedMotion) map.setView(event.coordinates, event.zoom);
+      else map.flyTo(event.coordinates, event.zoom, {duration: .6});
+    } else if (reducedMotion) map.setView([18, 10], 2);
+    else map.flyTo([18, 10], 2, {duration: .6});
   }
   if (location.hash !== `#${item.year}`) history.replaceState(null, "", `#${item.year}`);
 }
@@ -96,6 +127,7 @@ async function start() {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "year-button";
+      button.setAttribute("aria-label", `${item.year}: ${item.theme}`);
       const year = document.createElement("strong"); year.textContent = item.year;
       const theme = document.createElement("span"); theme.textContent = item.theme;
       button.append(year, theme);
@@ -104,11 +136,18 @@ async function start() {
     }
     $("prev").addEventListener("click", () => select(current - 1));
     $("next").addEventListener("click", () => select(current + 1));
+    $("year-slider").addEventListener("input", event => select(Number(event.target.value) - themes[0].year));
     window.addEventListener("hashchange", () => { const i = themes.findIndex(t => `#${t.year}` === location.hash); if (i >= 0) select(i); });
     if (typeof L !== "undefined") {
       map = L.map("map", {scrollWheelZoom: false}).setView([18, 10], 2);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 12, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
       map.on("tileerror", () => { $("map-fallback").hidden = false; });
+      for (const [year, event] of Object.entries(milestones)) {
+        const pin = L.circleMarker(event.coordinates, {radius: 7, color: "#fff", weight: 2, fillColor: "#0a6875", fillOpacity: 1}).addTo(map);
+        pin.bindTooltip(`${year}: ${event.title}`);
+        pin.on("click", () => select(themes.findIndex(item => item.year === Number(year))));
+        mapMarkers.set(Number(year), pin);
+      }
     } else $("map-fallback").hidden = false;
     const requested = themes.findIndex(t => `#${t.year}` === location.hash);
     select(requested < 0 ? 0 : requested);

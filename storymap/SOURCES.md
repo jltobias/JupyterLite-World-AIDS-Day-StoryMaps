@@ -8,13 +8,14 @@ Last checked: 2026-11-30.
 - **1988 London milestone:** [WHO Executive Board report EB85/20, paragraphs 40–41](https://iris.who.int/bitstream/handle/10665/163481/EB85_20_eng.pdf); [WHO's account of James Bunn and Thomas Netter](https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over).
 - **1991 New York red ribbon:** [Visual AIDS, The Red Ribbon Project](https://visualaids.org/projects/the-red-ribbon-project). Credit the Visual AIDS Artists' Caucus collectively for the symbol.
 - **1996 Geneva UNAIDS milestone:** [UNAIDS, *The First 10 Years*](https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf), chapter 3.
+- **1997 and 2005 campaign milestones:** [UNAIDS, *The First 10 Years*](https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf), chapter 3, dates the year-round World AIDS Campaign launch to 1997 and the transfer of running responsibility to an independent organization to 2005. [UNAIDS's 2004 Programme Coordinating Board update](https://files.unaids.org/en/media/unaids/contentassets/dataimport/governance/pcb03/pcb_16_04_05-3_en.pdf) documents the decision ahead of that transfer. The [Wikipedia overview](https://en.wikipedia.org/wiki/World_AIDS_Day) describes the campaign as independent in 2004; this tour follows the UNAIDS operational timeline.
 - **Contemporary context:** [CDC, World AIDS Day](https://www.cdc.gov/world-aids-day/index.html); [UNAIDS 2026 campaign](https://www.unaids.org/en/2026-world-aids-day). The CDC page describes the observance but its displayed 2024 theme is CDC's campaign wording, not the UNAIDS list used here.
 
 The map shows **no epidemic rates or patient data**. London, New York City, and Geneva pins use approximate city centers as orientation only. The themes are global and receive no geographic point. The basemap is served by OpenStreetMap and must show [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Leaflet is the map library ([license](https://github.com/Leaflet/Leaflet/blob/main/LICENSE)).
 
 ## Creative Commons images
 
-The Commons images are loaded from Wikimedia rather than copied into this repository. Credits appear below each image in the tour. The website displays the files without image edits; CSS `object-fit: cover` may crop the visible frame. Each caption distinguishes a period illustration from the exact event or selected year.
+The Commons images are loaded from Wikimedia rather than copied into this repository. Credits appear below each image in the tour. The website displays the files without image edits; CSS `object-fit: contain` shows each image in full within its frame. Each caption distinguishes a period illustration from the exact event or selected year.
 
 | Image used in the tour | Creator / date | Source file | License |
 | --- | --- | --- | --- |

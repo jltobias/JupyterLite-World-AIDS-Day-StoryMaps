@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A source-linked map and complete annual theme timeline of World AIDS Day, 1988–2026.">
-  <meta name="theme-color" content="#10222c">
+  <meta name="theme-color" content="#0a2530">
   <title>World AIDS Day | StoryMap 1988–2026</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="styles.css">
@@ -13,17 +13,88 @@
 </head>
 <body>
   <a class="skip" href="#story-title">Skip to the story</a>
-  <header class="masthead">
-    <a class="brand" href="../">WORLD AIDS DAY <span>STORYMAPS</span></a>
-    <nav aria-label="Project links"><a href="../book/">Book</a><a href="../lite/lab/">JupyterLite Lab</a><a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/REFERENCES.md">References</a><a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps">Source</a></nav>
-  </header>
-  <div class="intro"><div><p class="eyebrow">DECEMBER 1 · 1988–2026</p><h1>One day. A world of stories.</h1><p>Follow every annual World AIDS Day theme and three documented places in the observance’s history. Themes are global messages; pins locate specific historical events, never people living with HIV.</p></div><div class="intro-stat"><strong>39</strong><span>annual themes<br>1988–2026</span></div></div>
-  <main class="layout">
-    <aside class="timeline" aria-label="Year-by-year World AIDS Day themes"><div class="timeline-head"><span class="eyebrow">THE COMPLETE CHRONOLOGY</span><span>Choose a year</span></div><div id="year-list" class="year-list"></div></aside>
-    <article class="story" aria-labelledby="story-title"><div class="story-content"><p id="era" class="eyebrow"></p><div class="year-line"><span id="story-year"></span><span id="counter"></span></div><h2 id="story-title"></h2><figure class="story-photo"><img id="photo-image" alt="" loading="eager" decoding="async"><figcaption><span id="photo-caption"></span><small>Photo: <span id="photo-creator"></span> · <a id="photo-source" target="_blank" rel="noopener noreferrer">Wikimedia Commons source</a> · <a id="photo-license" target="_blank" rel="noopener noreferrer">license</a> · displayed without alteration.</small></figcaption></figure><p id="story-summary" class="lead"></p><div id="milestone" class="milestone" hidden><p class="eyebrow">PLACE-BASED MILESTONE</p><h3 id="milestone-title"></h3><p id="milestone-text"></p><p id="milestone-place" class="place"></p><a id="milestone-source" target="_blank" rel="noopener noreferrer">Read primary source ↗</a></div><div class="source-box"><span class="eyebrow">THEME SOURCE</span><a href="https://www.unaids.org/en/World_AIDS_Day" target="_blank" rel="noopener noreferrer">UNAIDS World AIDS Day theme archive ↗</a><p>The theme list follows UNAIDS wording. Context in this panel is an editorial summary of broad changes, not a claim that the theme caused those changes.</p></div><p id="upcoming" class="upcoming" hidden>As of November 30, 2026, this theme has been announced; the December 1 observance has not yet occurred.</p></div><div class="controls"><button id="prev" type="button">← Previous</button><span id="progress"></span><button id="next" type="button">Next →</button></div></article>
-    <section class="map-wrap" aria-label="Geographic context"><div id="map" role="region" aria-label="Map of historical milestone locations"></div><div id="map-message" class="map-message"><span class="eyebrow">GEOGRAPHIC CONTEXT</span><strong id="map-title">World view</strong><span id="map-detail">Themes are global, not assigned to a country.</span></div><p id="map-fallback" class="map-fallback" hidden>Map tiles are unavailable. The story and all sources remain usable in the timeline.</p></section>
-  </main>
-  <section class="more" aria-labelledby="more-title"><h2 id="more-title">Keep exploring</h2><div class="more-grid"><a href="../book/">Read the Jupyter Book <span>↗</span></a><a href="../lite/lab/">Open JupyterLite Lab <span>↗</span></a><a href="https://aidsinfo.unaids.org/?chp=false">Explore 2D data maps · UNAIDS <span>↗</span></a><a href="https://sandcastle.cesium.com/">Explore 3D scenes and globe · Cesium <span>↗</span></a><a href="https://www.unaids.org/en/resources/multimediacentre/videos">Watch UNAIDS videos <span>↗</span></a><a href="https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids">Listen to a WHO/TDR podcast <span>↗</span></a></div><p class="method">External 2D, 3D, globe, video, and audio links open their publishers’ experiences. Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This tour uses city-center pins for London, New York, and Geneva. No patient, service-site, or epidemic-rate locations are shown. <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/storymap/SOURCES.md">Methods and credits</a>.</p></section>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="../">WORLD AIDS DAY <span>STORYMAPS</span></a>
+      <span class="edition">An annual global observance · 1988–2026</span>
+      <nav aria-label="Project links">
+        <a href="../book/">Book ↗</a>
+        <a href="../lite/lab/">Lab ↗</a>
+        <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/REFERENCES.md">Sources ↗</a>
+      </nav>
+    </header>
+
+    <nav class="timeline" aria-label="Interactive World AIDS Day timeline, 1988 to 2026">
+      <div class="timeline-heading">
+        <div><span class="eyebrow">TIME CONTEXT</span><strong id="timeline-current">1988</strong><span id="timeline-theme">A world united against AIDS</span></div>
+        <span class="timeline-endpoints">1988 <span aria-hidden="true">→</span> 2026</span>
+      </div>
+      <div class="slider-wrap">
+        <input id="year-slider" type="range" min="1988" max="2026" step="1" value="1988" aria-label="Choose a World AIDS Day year from 1988 to 2026">
+        <div class="decades" aria-hidden="true"><span>1988</span><span>1995</span><span>2000</span><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2026</span></div>
+      </div>
+      <div id="year-list" class="year-list" aria-label="Annual themes in chronological order"></div>
+    </nav>
+
+    <main class="layout">
+      <article class="story" aria-labelledby="story-title">
+        <div id="story-scroll" class="story-scroll">
+          <div class="eyebrow-row"><span id="era" class="eyebrow"></span><span id="counter" class="counter"></span></div>
+          <h1 id="story-title" tabindex="-1">World AIDS Day</h1>
+          <p id="story-year" class="story-year"></p>
+          <figure class="story-photo">
+            <img id="photo-image" alt="" loading="eager" decoding="async" width="960">
+            <figcaption>
+              <span id="photo-caption"></span>
+              <small><span id="photo-creator"></span> · <a id="photo-source" target="_blank" rel="noopener noreferrer">Wikimedia Commons image</a> · <a id="photo-license" target="_blank" rel="noopener noreferrer">license</a> · Wikimedia Commons preview; no file edits.</small>
+            </figcaption>
+          </figure>
+          <p id="story-summary" class="lead"></p>
+          <section id="milestone" class="milestone" hidden aria-labelledby="milestone-title">
+            <p class="eyebrow">PLACE-BASED MILESTONE</p>
+            <h2 id="milestone-title"></h2>
+            <p id="milestone-text"></p>
+            <p id="milestone-place" class="place"></p>
+            <a id="milestone-source" target="_blank" rel="noopener noreferrer">Read primary source ↗</a>
+          </section>
+          <section id="campaign-note" class="milestone" hidden aria-labelledby="campaign-note-title">
+            <p class="eyebrow">CAMPAIGN HISTORY</p>
+            <h2 id="campaign-note-title"></h2>
+            <p id="campaign-note-text"></p>
+            <a id="campaign-note-source" target="_blank" rel="noopener noreferrer">Read UNAIDS source ↗</a>
+          </section>
+          <div class="source-box">
+            <span class="eyebrow">THEME SOURCE</span>
+            <a href="https://www.unaids.org/en/World_AIDS_Day" target="_blank" rel="noopener noreferrer">UNAIDS World AIDS Day theme archive ↗</a>
+            <p>The theme list follows UNAIDS wording. The narrative summarizes broad changes; it does not claim that a theme caused those changes.</p>
+          </div>
+          <p id="upcoming" class="upcoming" hidden>As of November 30, 2026, this theme has been announced; the December 1 observance has not yet occurred.</p>
+          <p class="method-note">The timeline includes all 39 annual themes. Photos are dated illustrations of a period or symbol, with captions explaining their relationship to the selected year. Pins use city centers for three documented events, never patient locations or epidemic rates. <a href="https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps/blob/main/storymap/SOURCES.md">Methods and image credits ↗</a></p>
+        </div>
+        <div class="controls"><button id="prev" type="button">← Previous</button><span id="progress">Year 1988 of 2026</span><button id="next" type="button">Next →</button></div>
+      </article>
+
+      <section class="map-wrap" aria-label="Geographic context">
+        <div id="map" role="region" aria-label="Map of documented World AIDS Day milestone cities"></div>
+        <div class="map-topline"><span class="map-topline-dot" aria-hidden="true"></span>GEOGRAPHIC CONTEXT</div>
+        <div id="map-message" class="map-message"><span class="eyebrow">CURRENT YEAR</span><strong id="map-title">World view</strong><span id="map-detail">Themes are global, not assigned to a country.</span></div>
+        <p id="map-fallback" class="map-fallback" hidden>Map tiles are unavailable. The story and all sources remain usable in the timeline.</p>
+      </section>
+    </main>
+  </div>
+
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">Keep exploring</h2>
+    <div class="more-grid">
+      <a href="../book/">Read the Jupyter Book <span>↗</span></a>
+      <a href="../lite/lab/">Open JupyterLite Lab <span>↗</span></a>
+      <a href="https://aidsinfo.unaids.org/?chp=false">Explore 2D data maps · UNAIDS <span>↗</span></a>
+      <a href="https://sandcastle.cesium.com/">Explore 3D scenes and globe · Cesium <span>↗</span></a>
+      <a href="https://www.unaids.org/en/resources/multimediacentre/videos">Watch UNAIDS videos <span>↗</span></a>
+      <a href="https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids">Listen to a WHO/TDR podcast <span>↗</span></a>
+    </div>
+    <p class="method">External 2D, 3D, globe, video, and audio links open their publishers’ experiences. Map tiles © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. This independent project is not affiliated with CDC, UNAIDS, or WHO.</p>
+  </section>
   <noscript><p class="noscript">JavaScript enables the interactive chronology. Read the <a href="../book/">book</a> or the <a href="https://www.unaids.org/en/World_AIDS_Day">UNAIDS theme archive</a>.</p></noscript>
 </body>
 </html>
