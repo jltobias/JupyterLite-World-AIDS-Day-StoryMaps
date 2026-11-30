@@ -1,0 +1,31 @@
+# References: World AIDS Day, 1988–2026
+
+Selected primary publications and authoritative histories for the [StoryMap](storymap/) and [Jupyter Book](book/index.md). Accessed November 30, 2026. The annual theme wording is taken from UNAIDS; other sources add context and may use different titles for a given year's campaign.
+
+## Founding and early history
+
+1. **World Health Organization.** [*World Summit of Ministers of Health on Programmes for AIDS Prevention: London Declaration on AIDS Prevention*](https://iris.who.int/bitstream/handle/10665/164164/WHA41_5_eng.pdf). World Health Assembly document WHA41/5, 1988. Contemporary record of the January 26–28 London summit and the global public-health response.
+2. **World Health Organization.** [*Global Programme on AIDS: progress report*](https://iris.who.int/bitstream/handle/10665/163481/EB85_20_eng.pdf). Executive Board document EB85/20, 1990, especially paragraphs 40–41. Records the summit's designation of December 1 as World AIDS Day and WHO's annual coordination role.
+3. **World Health Organization.** [*Why the HIV epidemic is not over*](https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over). Retrospective account of WHO communications officers James Bunn and Thomas Netter, the 1988 observance, and the 1991 red ribbon.
+4. **Visual AIDS Artists' Caucus / Visual AIDS.** [*The Red Ribbon Project*](https://visualaids.org/projects/the-red-ribbon-project). Firsthand institutional history of the 1991 symbol; creator credit belongs to the caucus collectively.
+5. **World Health Organization.** [*WHO and HIV: 30-year timeline, 1988–2018*](https://www.who.int/docs/default-source/wpro---documents/who-and-hiv-30-years.pdf). Historical timeline with selected campaign and response milestones. Use its numbers in their original reporting context; they are not the project's theme dataset.
+
+## Annual campaigns and institutions
+
+6. **UNAIDS.** [*World AIDS Day*](https://www.unaids.org/en/World_AIDS_Day). Complete annual theme list, 1988–2026; the authoritative source transcribed into this project's `storymap/themes.json`.
+7. **UNAIDS.** [*The First 10 Years*](https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf). 2008. Chapter 3 describes UNAIDS becoming operational on January 1, 1996, with a Geneva secretariat.
+8. **UNAIDS.** [*World AIDS Day 2026: Ending AIDS starts with access*](https://www.unaids.org/en/2026-world-aids-day). Current campaign page and explanation of the announced theme.
+9. **Centers for Disease Control and Prevention.** [*World AIDS Day*](https://www.cdc.gov/world-aids-day/index.html). U.S. public-health overview, origin, observance, and partner links. Its displayed 2024 campaign wording differs from the UNAIDS archive wording used in this tour.
+10. **World Health Organization.** [*World AIDS Day campaign archive*](https://www.who.int/campaigns/world-aids-day/). Campaign pages for recent years; compare regional and agency wording before labeling a theme.
+11. **HIV.gov.** [*A Timeline of HIV and AIDS*](https://www.hiv.gov/hiv-basics/overview/history/hiv-and-aids-timeline/). U.S.-focused HIV/AIDS chronology. Useful context, not a complete global history or a substitute for the annual theme source.
+
+## Data and contemporary context
+
+12. **UNAIDS.** [*Global HIV & AIDS statistics—Fact sheet*](https://www.unaids.org/en/resources/fact-sheet). Current estimates, reporting period, and uncertainty bounds. The StoryMap does not reproduce these counts.
+13. **UNAIDS.** [*AIDSinfo: Epidemic & Response*](https://aidsinfo.unaids.org/?chp=false) and [dataset guidance](https://aidsinfo.unaids.org/dataset). Source for linked 2D HIV data maps. Cite the exact indicator, country, year, release, and uncertainty interval when using values.
+14. **World Health Organization / TDR.** [*Beyond the red ribbon: the new realities of AIDS*](https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids). *Global Health Matters* podcast, July 21, 2026; audio and transcripts linked, not copied.
+15. **UNAIDS.** [*Videos*](https://www.unaids.org/en/resources/multimediacentre/videos). Publisher-hosted multimedia collection linked by the StoryMap.
+
+## Media and map attribution
+
+The exact four Creative Commons image credits, license links, captions, and map method are in [StoryMap SOURCES.md](storymap/SOURCES.md). The splash artwork is original to this repository. The red ribbon's historical design is credited to the Visual AIDS Artists' Caucus. Map tiles are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

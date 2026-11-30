@@ -1,0 +1,7 @@
+_site/
+book/_build/
+lite/.cache/
+lite/_output/
+__pycache__/
+.tmp/
+.jupyterlite.doit.db

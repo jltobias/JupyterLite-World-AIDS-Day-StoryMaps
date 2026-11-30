@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520" role="img" aria-labelledby="title desc">
+  <title id="title">World AIDS Day StoryMaps</title>
+  <desc id="desc">A crimson ribbon beside a dotted world map and a line of years from 1988 to 2026. This is original decorative artwork, not a data map.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1"><stop stop-color="#0b1720"/><stop offset="1" stop-color="#203c48"/></linearGradient>
+    <linearGradient id="red" x2="1" y2="1"><stop stop-color="#f35061"/><stop offset="1" stop-color="#a71536"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#b8d5d7" opacity=".35"/></pattern>
+    <clipPath id="map"><path d="M793 95c61-33 129-32 165-4l-18 26 27 11-14 28-36-10-20 20 11 29-43 22-16-22-53 4-20 34-52-8-23 28-31-18 11-46-33-18 8-33-37-14 25-29 51 9zm187 168 42-3 25 25-4 53 36 30-21 36-23 4-4-50-34-20-14-40zm99-150 61-24 40 11 41-10 34 25-22 33 34 20-13 36-34-9-22 27-43-6-24 30-39-6-15 28-36-21 5-33-40-19 20-39-25-23zm151 176 38 2 27 32-25 18-33-12z"/></clipPath>
+  </defs>
+  <rect width="1440" height="520" fill="url(#night)"/>
+  <path d="M0 397 Q270 355 499 414 T980 414 T1440 383" fill="none" stroke="#54737c" opacity=".25" stroke-width="2"/>
+  <rect x="620" y="50" width="750" height="380" fill="url(#dots)" clip-path="url(#map)"/>
+  <path d="M975 81c65-30 145-24 214 7M1128 410c69-15 127-44 179-79" fill="none" stroke="#8fb5bb" opacity=".3" stroke-width="1.5"/>
+  <circle cx="781" cy="186" r="6" fill="#f35061"/><circle cx="850" cy="174" r="6" fill="#f35061"/><circle cx="1017" cy="200" r="6" fill="#f35061"/><circle cx="1167" cy="236" r="6" fill="#f35061"/>
+  <path d="M111 68c57-38 111 15 110 79-1 71-84 151-118 217" fill="none" stroke="url(#red)" stroke-width="36" stroke-linecap="round"/>
+  <path d="M204 67c-61-29-108 18-101 80 6 57 91 155 140 217" fill="none" stroke="#e4364f" stroke-width="36" stroke-linecap="round"/>
+  <text x="305" y="155" fill="#ffffff" font-size="58" font-weight="750" font-family="Arial, Helvetica, sans-serif">WORLD AIDS DAY</text>
+  <text x="307" y="212" fill="#ec8790" font-size="38" letter-spacing="8" font-weight="700" font-family="Arial, Helvetica, sans-serif">STORYMAPS</text>
+  <text x="308" y="270" fill="#d6e4e5" font-size="25" font-family="Arial, Helvetica, sans-serif">Remembering lives. Tracing solidarity. Exploring change.</text>
+  <text x="307" y="381" fill="#ffffff" font-size="22" font-family="Arial, Helvetica, sans-serif">1988</text>
+  <path d="M374 372h376" stroke="#e34860" stroke-width="3"/><circle cx="374" cy="372" r="6" fill="#e34860"/><circle cx="750" cy="372" r="6" fill="#e34860"/>
+  <text x="770" y="381" fill="#ffffff" font-size="22" font-family="Arial, Helvetica, sans-serif">2026</text>
+  <text x="44" y="477" fill="#b5ced0" font-size="17" font-family="Arial, Helvetica, sans-serif">DECEMBER 1  •  AN ANNUAL GLOBAL OBSERVANCE</text>
+  <text x="1390" y="477" text-anchor="end" fill="#b5ced0" font-size="16" font-family="Arial, Helvetica, sans-serif">Illustrative map • no quantitative data</text>
+</svg>

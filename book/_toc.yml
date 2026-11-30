@@ -1,0 +1,6 @@
+format: jb-book
+root: index
+chapters:
+  - file: origins
+  - file: themes
+  - file: methods

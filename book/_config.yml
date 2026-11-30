@@ -1,0 +1,12 @@
+title: World AIDS Day StoryMaps
+author: World AIDS Day StoryMaps project
+copyright: "2026"
+execute:
+  execute_notebooks: "off"
+html:
+  use_repository_button: true
+  use_issues_button: true
+repository:
+  url: https://github.com/jltobias/JupyterLite-World-AIDS-Day-StoryMaps
+  branch: main
+  path_to_book: book

@@ -1,0 +1,70 @@
+name: Deploy World AIDS Day StoryMaps
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy.yml"
+      - "assets/**"
+      - "book/**"
+      - "lite/**"
+      - "scripts/**"
+      - "storymap/**"
+      - "requirements-site.txt"
+      - "README.md"
+      - "REFERENCES.md"
+      - "index.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements-site.txt
+      - name: Validate and stage theme content
+        run: |
+          python scripts/build_theme_book.py
+          python scripts/build_lite_contents.py
+          python scripts/validate_site.py
+      - name: Build Jupyter Book
+        run: jupyter-book build book -W --keep-going
+      - name: Assemble StoryMap and Jupyter Book
+        run: |
+          mkdir -p _site/storymap _site/book _site/assets
+          cp -R storymap/. _site/storymap/
+          cp -R book/_build/html/. _site/book/
+          cp assets/world-aids-day-splash.svg _site/assets/
+          cp index.html _site/
+          touch _site/.nojekyll
+      - name: Build JupyterLite Lab
+        run: jupyter lite build --lite-dir lite --output-dir _site/lite --base-url /JupyterLite-World-AIDS-Day-StoryMaps/lite/
+      - name: Check published entry points
+        run: |
+          test -s _site/index.html
+          test -s _site/storymap/index.html
+          test -s _site/book/index.html
+          test -s _site/lite/lab/index.html
+          test -s _site/lite/files/themes.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
