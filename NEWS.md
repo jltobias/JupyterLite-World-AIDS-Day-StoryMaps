@@ -37,6 +37,10 @@ Selected reporting and commentary, ordered by **publication year, newest first**
 
 - **December 1 · The Guardian:** [‘The Aids epidemic is not yet over’: inside a project with a vital message](https://www.theguardian.com/artanddesign/2020/dec/01/world-aids-day-audio-project-hiv-epidemic). An audio project linking historical speeches with the continuing response.
 
+## 2018
+
+- **December 1 · The New York Times, photo essay:** [Loss and Bravery: Intimate Snapshots From the First Decade of the AIDS Crisis](https://www.nytimes.com/2018/12/01/health/aids-day-photography-1980s.html). Photographers and a reporter reflect on documenting the early epidemic; the archival images are historical context, not a year-by-year record of World AIDS Day observances.
+
 ## 2015
 
 - **December 1 · The Advocate, photo essay:** [PHOTOS: The Long History of World AIDS Day](https://www.advocate.com/hiv/2015/12/01/photos-long-history-world-aids-day). A retrospective of earlier observances across communities and countries; its publisher-hosted images are linked, not reused in the StoryMap.
