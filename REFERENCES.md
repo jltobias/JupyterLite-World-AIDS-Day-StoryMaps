@@ -1,6 +1,6 @@
 # References: World AIDS Day, 1988–2026
 
-Selected primary publications and historical overviews for the [StoryMap](storymap/) and [Jupyter Book](book/index.md). Accessed November 30, 2026. The annual theme wording is taken from UNAIDS; other sources add context and may use different titles for a given year's campaign.
+Selected primary publications and historical overviews for the [StoryMap](storymap/) and [Jupyter Book](book/index.md). Accessed December 4, 2026. The annual theme wording is taken from UNAIDS; other sources add context and may use different titles for a given year's campaign.
 
 ## Founding and early history
 
@@ -28,11 +28,12 @@ Selected primary publications and historical overviews for the [StoryMap](storym
 16. **UNAIDS.** [*AIDSinfo: Epidemic & Response*](https://aidsinfo.unaids.org/?chp=false) and [dataset guidance](https://aidsinfo.unaids.org/dataset). Source for linked 2D HIV data maps. Cite the exact indicator, country, year, release, and uncertainty interval when using values.
 17. **World Health Organization / TDR.** [*Beyond the red ribbon: the new realities of AIDS*](https://tdr.who.int/global-health-matters-podcast/beyond-the-red-ribbon-the-new-realities-of-aids). *Global Health Matters* podcast, July 21, 2026; audio and transcripts linked, not copied.
 18. **UNAIDS.** [*Videos*](https://www.unaids.org/en/resources/multimediacentre/videos). Publisher-hosted multimedia collection linked by the StoryMap.
+19. **Emily Bass.** [*World AIDS Day: Where's the Data?*](https://www.thinkglobalhealth.org/article/world-aids-day-wheres-the-data). *Think Global Health*, December 1, 2026. Commentary on the availability of U.S. PEPFAR program data and the difficulty of assessing recent HIV service trends without timely public reporting. Cited as contemporary analysis, not as the source of the StoryMap's UNAIDS statistics.
 
 ## Media and map attribution
 
-19. **Hans Villarica.** [*30 Years of AIDS: 6,200 Iconic Posters, 100 Countries, 1 Collector*](https://www.theatlantic.com/health/archive/2011/11/30-years-of-aids-6-200-iconic-posters-100-countries-1-collector/248737/). *The Atlantic*, November 30, 2011. Interview with Edward C. Atwater and a historical poster gallery; the counts are those reported in 2011.
-20. **University of Rochester River Campus Libraries.** [*HIV/AIDS Resources: Archival Material*](https://libguides.lib.rochester.edu/hiv-aids/archival). Current guide to the AIDS Education Posters collection and searchable catalog. Its poster count is larger than the 2011 figure in The Atlantic.
+20. **Hans Villarica.** [*30 Years of AIDS: 6,200 Iconic Posters, 100 Countries, 1 Collector*](https://www.theatlantic.com/health/archive/2011/11/30-years-of-aids-6-200-iconic-posters-100-countries-1-collector/248737/). *The Atlantic*, November 30, 2011. Interview with Edward C. Atwater and a historical poster gallery; the counts are those reported in 2011.
+21. **University of Rochester River Campus Libraries.** [*HIV/AIDS Resources: Archival Material*](https://libguides.lib.rochester.edu/hiv-aids/archival). Current guide to the AIDS Education Posters collection and searchable catalog. Its poster count is larger than the 2011 figure in The Atlantic.
 
 The dated image catalog and complete creator, license, source, and geography credits are in [StoryMap SOURCES.md](storymap/SOURCES.md) and [photos.json](storymap/photos.json). [PHOTO_ARCHIVES.md](PHOTO_ARCHIVES.md) guides readers to Guardian, The Advocate, The New York Times, The Atlantic, University of Rochester, amfAR, NLM, Wikimedia Commons, and community photo collections without treating a gallery page as image-reuse permission. The splash artwork is original to this repository. The red ribbon's historical design is credited to the Visual AIDS Artists' Caucus. Map tiles are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Selected publisher-hosted journalism is linked in [NEWS.md](NEWS.md).
 

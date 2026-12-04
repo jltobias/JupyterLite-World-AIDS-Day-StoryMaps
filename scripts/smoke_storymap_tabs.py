@@ -37,6 +37,7 @@ with sync_playwright() as playwright:
     assert page.locator(".news-card a[href*='advocate.com']").count() == 1
     assert page.locator(".news-card a[href*='nytimes.com']").count() == 1
     assert page.locator(".news-card a[href*='theatlantic.com']").count() == 1
+    assert page.locator(".news-card a[href*='thinkglobalhealth.org']").count() == 1
     assert page.locator("#tab-news").get_attribute("aria-selected") == "true"
     page.locator("#tab-story").click()
     page.locator('#tab-story[aria-selected="true"]').wait_for()
@@ -54,6 +55,10 @@ with sync_playwright() as playwright:
     assert page.locator("#photo-archive-links a[href*='amfar.org']").count() == 1
     assert page.locator("#photo-archive-links a[href*='2014/dec/01/world-aids-day-in-pictures']").count() == 1
     assert page.locator("#photo-archive-links a[href*='advocate.com']").count() == 1
+    page.goto(base + "#2026", wait_until="domcontentloaded")
+    page.locator("#campaign-note:not([hidden])").wait_for()
+    assert "PEPFAR" in page.locator("#campaign-note-text").inner_text()
+    assert page.locator("#campaign-note-source").get_attribute("href") == "https://www.thinkglobalhealth.org/article/world-aids-day-wheres-the-data"
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844})
     mobile.on("pageerror", lambda error: errors.append(error.stack or str(error)) if len(errors) < 3 else None)

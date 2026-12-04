@@ -1,11 +1,12 @@
 # World AIDS Day in the news
 
-Selected reporting and commentary, ordered by **publication year, newest first**. Links lead to the publishers' own pages; article text and news photographs are not reproduced here. Coverage reflects the reporting context of its publication date and may use national campaign wording that differs from the [UNAIDS annual theme archive](https://www.unaids.org/en/World_AIDS_Day). Checked November 30, 2026.
+Selected reporting and commentary, ordered by **publication year, newest first**. Links lead to the publishers' own pages; article text and news photographs are not reproduced here. Coverage reflects the reporting context of its publication date and may use national campaign wording that differs from the [UNAIDS annual theme archive](https://www.unaids.org/en/World_AIDS_Day). Checked December 4, 2026.
 
 [Browse these articles in the StoryMap NEWS tab](https://jltobias.github.io/JupyterLite-World-AIDS-Day-StoryMaps/storymap/#news).
 
 ## 2026
 
+- **December 1 · Think Global Health, analysis:** [World AIDS Day: Where's the Data?](https://www.thinkglobalhealth.org/article/world-aids-day-wheres-the-data). Emily Bass examines gaps in public PEPFAR program reporting and their implications for assessing recent HIV services; this is analysis of U.S.-funded programs, not the source of the StoryMap's UNAIDS estimates.
 - **November 29 · TIME, opinion:** [We Can Still End AIDS in America](https://time.com/article/2026/11/29/we-can-still-end-aids-in-america/). An argument about access to HIV testing, prevention, and care ahead of World AIDS Day.
 - **November 25 · Associated Press:** [A generic HIV prevention drug arrives in Zambia](https://apnews.com/article/zambia-lenacapavir-hiv-aids-cfa6696effe55a60117d798ece41499e). Reporting on prevention access in Zambia and the expected regional rollout; related to the 2026 access theme, though published before December 1.
 

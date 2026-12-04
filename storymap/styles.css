@@ -146,7 +146,7 @@ button { font: inherit; cursor: pointer; }
 .source-box { margin-top: 20px; padding-top: 17px; border-top: 1px solid var(--line); }
 .source-box .eyebrow { display: block; }
 .source-box a { font-size: 13px; font-weight: 700; }
-.source-box p, .upcoming, .method-note { color: var(--muted); font-size: 12px; }
+.source-box p, .method-note { color: var(--muted); font-size: 12px; }
 .archive-box { margin-top: 20px; padding: 17px; background: #f4f7f5; border-left: 4px solid #93b8b3; }
 .archive-box .eyebrow { margin: 0; }
 .archive-box h2 { margin: 5px 0 8px; font: 21px/1.2 Georgia, serif; }
@@ -154,7 +154,6 @@ button { font: inherit; cursor: pointer; }
 .archive-links { display: grid; gap: 5px; margin-top: 9px; }
 .archive-links a { font-size: 12px; font-weight: 700; }
 .archive-box .archive-credit { margin-top: 12px; }
-.upcoming { padding: 10px 12px; background: #fff3ec; }
 .method-note { margin-top: 22px; }
 .controls { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 20px; border-top: 1px solid var(--line); background: white; }
 .controls button { padding: 7px 11px; border: 1px solid #c4d2cf; border-radius: 3px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; }

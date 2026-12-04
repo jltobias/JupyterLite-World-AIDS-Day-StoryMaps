@@ -1,6 +1,14 @@
 [
   {
     "year": 2026,
+    "date": "December 1",
+    "publisher": "Think Global Health, analysis",
+    "title": "World AIDS Day: Where's the Data?",
+    "url": "https://www.thinkglobalhealth.org/article/world-aids-day-wheres-the-data",
+    "note": "Emily Bass examines gaps in public PEPFAR program reporting and their implications for assessing recent HIV services; this is analysis of U.S.-funded programs, not the source of the StoryMap's UNAIDS estimates."
+  },
+  {
+    "year": 2026,
     "date": "November 29",
     "publisher": "TIME, opinion",
     "title": "We Can Still End AIDS in America",

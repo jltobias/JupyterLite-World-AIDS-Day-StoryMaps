@@ -1,6 +1,6 @@
 # Every World AIDS Day theme, 1988–2026
 
-Source: [UNAIDS World AIDS Day theme archive](https://www.unaids.org/en/World_AIDS_Day), checked November 30, 2026. The wording follows the UNAIDS English list; other agencies may use different campaign phrasing. The 2026 theme was announced before the December 1 observance.
+Source: [UNAIDS World AIDS Day theme archive](https://www.unaids.org/en/World_AIDS_Day), checked December 4, 2026. The wording follows the UNAIDS English list; other agencies may use different campaign phrasing.
 
 | Year | UNAIDS theme |
 | --- | --- |

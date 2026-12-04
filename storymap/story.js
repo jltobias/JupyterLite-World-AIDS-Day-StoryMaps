@@ -33,13 +33,20 @@ const campaignNotes = {
     title: "Campaign responsibility transfers",
     text: "UNAIDS records that responsibility for running the World AIDS Campaign passed to an independent Amsterdam-based organization in 2005, following a decision documented in 2004.",
     source: "https://data.unaids.org/pub/report/2008/jc1579_first_10_years_en.pdf"
+  },
+  2026: {
+    title: "Access and the need for public data",
+    text: "In a December 1 analysis, Emily Bass argues that gaps in public PEPFAR program reporting make it harder to assess the effects of recent U.S.-funded HIV services. Her article concerns program-data transparency; the global epidemic estimates in this project come from UNAIDS.",
+    source: "https://www.thinkglobalhealth.org/article/world-aids-day-wheres-the-data",
+    label: "2026 REPORTING",
+    sourceLabel: "Read Think Global Health analysis ↗"
   }
 };
 const eras = [
   {through: 1999, label: "The first decade · 1988–1999", summary: "The early themes call for a united response, shared responsibility, and attention to women, families, children, and young people. Read each slogan as a record of the campaign's public priorities in its own year."},
   {through: 2010, label: "Promises and access · 2000–2010", summary: "Themes shift toward stigma, women and girls, accountability, leadership, universal access, and human rights. Their wording charts a changing public agenda, while experiences differed across communities and countries."},
   {through: 2019, label: "Targets and communities · 2011–2019", summary: "The decade's themes emphasize ending AIDS, prevention, status awareness, discrimination, rights, and the work of communities. They are campaign messages, not measurements of progress."},
-  {through: 2026, label: "Solidarity and equity · 2020–2026", summary: "Recent campaigns address pandemic-era solidarity, inequalities, community leadership, rights, disruption, and access. The 2026 theme was published before the December 1 observance."}
+  {through: 2026, label: "Solidarity and equity · 2020–2026", summary: "Recent campaigns address pandemic-era solidarity, inequalities, community leadership, rights, disruption, and access. The 2026 theme emphasizes access."}
 ];
 const $ = id => document.getElementById(id);
 let themes = [], photos = [], current = 0, map = null;
@@ -73,7 +80,6 @@ function select(index, moveFocus = false) {
     safeText("photo-license", photo.license);
   } else $("photo-image").removeAttribute("src");
   safeText("progress", `${item.year} of ${themes.at(-1).year}`);
-  $("upcoming").hidden = item.year !== 2026;
   $("milestone").hidden = !event;
   if (event) {
     safeText("milestone-title", event.title);
@@ -83,9 +89,11 @@ function select(index, moveFocus = false) {
   }
   $("campaign-note").hidden = !campaignNote;
   if (campaignNote) {
+    safeText("campaign-note-label", campaignNote.label || "CAMPAIGN HISTORY");
     safeText("campaign-note-title", campaignNote.title);
     safeText("campaign-note-text", campaignNote.text);
     $("campaign-note-source").href = campaignNote.source;
+    safeText("campaign-note-source", campaignNote.sourceLabel || "Read UNAIDS source ↗");
   }
   safeText("map-title", event ? event.place.split(" · ")[0] : photo?.place || "World view");
   safeText("map-detail", event ? "Documented historical milestone. The photo may depict a different place." : photo?.coordinates ? "Photographed local example; the annual theme is global." : photo ? "The file does not document a precise site, so no photo pin is shown." : "This year’s theme is global; no country is implied.");

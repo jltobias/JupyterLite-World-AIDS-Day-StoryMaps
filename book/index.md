@@ -6,4 +6,4 @@ This book accompanies the [interactive StoryMap](https://jltobias.github.io/Jupy
 
 Start with [origins and the red ribbon](origins.md), read the [complete 1988–2026 theme table](themes.md), then review the [source and map methods](methods.md). Open the [JupyterLite Lab](https://jltobias.github.io/JupyterLite-World-AIDS-Day-StoryMaps/lite/lab/) to inspect the theme dataset in a browser notebook.
 
-As of November 30, 2026, the 2026 theme had been announced. Its December 1 observance was still ahead.
+The 2026 theme was observed on December 1. The [2026 StoryMap stop](https://jltobias.github.io/JupyterLite-World-AIDS-Day-StoryMaps/storymap/#2026) links to contemporary reporting about public PEPFAR program data; no verified reusable 2026 event photo has yet been added.
